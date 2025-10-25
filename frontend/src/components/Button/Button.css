@@ -1,0 +1,192 @@
+/* Modern Button Styles - Black & White Theme */
+.custom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  margin: var(--space-4) 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--background);
+  font-size: var(--body-size);
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  min-width: 120px;
+  text-decoration: none;
+  outline: none;
+}
+
+.custom-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.custom-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: var(--button-hover);
+}
+
+.custom-button:hover::before {
+  left: 100%;
+}
+
+.custom-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.custom-button:focus {
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Button Variants */
+.custom-button.primary {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.custom-button.secondary {
+  background: var(--background);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.custom-button.success {
+  background: var(--success);
+  color: var(--background);
+}
+
+.custom-button.error {
+  background: var(--error);
+  color: var(--background);
+}
+
+.custom-button.info {
+  background: var(--info);
+  color: var(--background);
+}
+
+.custom-button.outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.custom-button.outline:hover {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.custom-button.ghost {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.custom-button.ghost:hover {
+  background: var(--gray-100);
+  color: var(--primary);
+}
+
+/* Button Sizes */
+.custom-button.small {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  min-width: 80px;
+}
+
+.custom-button.large {
+  padding: var(--space-5) var(--space-10);
+  font-size: var(--font-size-lg);
+  min-width: 160px;
+}
+
+/* Button States */
+.custom-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-button:disabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-button:disabled::before {
+  display: none;
+}
+
+/* Loading state */
+.custom-button.loading {
+  position: relative;
+  color: transparent;
+}
+
+.custom-button.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icon button */
+.custom-button.icon-only {
+  padding: var(--space-3);
+  min-width: auto;
+  border-radius: var(--radius-full);
+}
+
+/* Full width button */
+.custom-button.full-width {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .custom-button {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-sm);
+  }
+
+  .custom-button.large {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-button {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--font-size-sm);
+    min-width: 100px;
+  }
+}

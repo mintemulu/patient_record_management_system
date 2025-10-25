@@ -1,0 +1,203 @@
+/* Modern Form Input Styles - Black & White Theme */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: var(--body-size);
+  font-family: var(--font-family);
+  background: var(--background);
+  color: var(--primary);
+  transition: all var(--transition-normal);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--info);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--gray-400);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--accent-subtext);
+  font-weight: 400;
+}
+
+/* Input States */
+input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: var(--error);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+input:valid:not(:focus):not(:placeholder-shown) {
+  border-color: var(--success);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Textarea specific styles */
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Select specific styles */
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right var(--space-3) center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: var(--space-10);
+  appearance: none;
+}
+
+/* File input styles */
+input[type="file"] {
+  padding: var(--space-3);
+  border: 2px dashed var(--gray-300);
+  background: var(--gray-50);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+input[type="file"]:hover {
+  border-color: var(--primary-400);
+  background: var(--primary-50);
+}
+
+input[type="file"]:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* Form container */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Form group for better organization */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--accent-header);
+  font-size: var(--body-size-sm);
+  margin-bottom: var(--space-1);
+}
+
+/* Required field indicator */
+.required::after {
+  content: ' *';
+  color: var(--error);
+  font-weight: 700;
+}
+
+/* Error message styles */
+.error-message {
+  color: var(--error);
+  font-size: var(--body-size-sm);
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.error-message::before {
+  content: '⚠';
+  font-size: var(--body-size-sm);
+}
+
+/* Success message styles */
+.success-message {
+  color: var(--success);
+  font-size: var(--body-size-sm);
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.success-message::before {
+  content: '✓';
+  font-size: var(--body-size-sm);
+}
+
+/* Form validation states */
+.form-field.error input,
+.form-field.error select,
+.form-field.error textarea {
+  border-color: var(--error);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.form-field.success input,
+.form-field.success select,
+.form-field.success textarea {
+  border-color: var(--success);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Responsive form adjustments */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    padding: var(--space-3);
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 480px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    padding: var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+}
